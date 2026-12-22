@@ -1,0 +1,2 @@
+raw_file: data/raw/Online Retail.xlsx
+processed_file: data/processed/transactions.parquet

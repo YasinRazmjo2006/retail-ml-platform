@@ -1,0 +1,9 @@
+seed: 42
+k_range:
+  min: 2
+  max: 8
+final_k: null  # null = pick by silhouette
+run_gmm: true
+run_dbscan: true
+dbscan_eps: 0.5
+dbscan_min_samples: 10

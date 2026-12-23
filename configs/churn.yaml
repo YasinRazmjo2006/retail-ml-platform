@@ -1,0 +1,10 @@
+seed: 42
+horizon_days: 90
+snapshots:
+  train: "2011-06-09"
+  test: "2011-09-09"
+models:
+  - logistic_regression
+  - random_forest
+  - lightgbm
+threshold: 0.5

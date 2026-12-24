@@ -65,3 +65,16 @@ api:
 clean:
 	-@$(PY) -c "import shutil; [shutil.rmtree(p, ignore_errors=True) for p in ['.pytest_cache', '.ruff_cache', '.mypy_cache', '.coverage', 'htmlcov', 'build', 'dist', 'src/retail_intel.egg-info']]"
 	@echo "Cleaned."
+
+# Docker
+docker-build:
+	docker build -t retail-intelligence:local .
+
+docker-up:
+	docker compose up -d --build
+
+docker-down:
+	docker compose down
+
+docker-logs:
+	docker compose logs -f

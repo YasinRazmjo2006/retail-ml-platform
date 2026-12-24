@@ -1,0 +1,26 @@
+seed: 42
+targets:
+  - daily_revenue
+  - daily_orders
+horizon: 30
+n_folds: 3
+min_train_days: 180
+
+naive:
+  window: 7
+
+sarima:
+  order: [1, 1, 1]
+  seasonal_order: [1, 0, 1, 7]
+
+lightgbm:
+  n_estimators: 300
+  learning_rate: 0.05
+  max_depth: 4
+  num_leaves: 15
+  min_child_samples: 10
+  lags: [1, 7, 14, 28]
+  rolling_windows: [7, 14]
+
+prophet:
+  enabled: true

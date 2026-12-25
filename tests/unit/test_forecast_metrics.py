@@ -1,4 +1,5 @@
 """Tests for forecast metrics."""
+
 import numpy as np
 
 from retail_intel.evaluation.forecast import mae, rmse, smape

@@ -1,22 +1,29 @@
 """Tests for temporal split."""
+
 import pandas as pd
 
 from retail_intel.features.recommender import split_leave_one_invoice_out
 
 
 def make_df() -> pd.DataFrame:
-    return pd.DataFrame({
-        "customer_id": [1, 1, 1, 1, 2, 2, 3],
-        "invoice_no": ["I1", "I1", "I2", "I2", "I3", "I4", "I5"],
-        "stock_code": ["A", "B", "C", "D", "X", "Y", "Z"],
-        "invoice_date": pd.to_datetime([
-            "2011-01-01", "2011-01-01",
-            "2011-02-01", "2011-02-01",
-            "2011-01-01",
-            "2011-02-01",
-            "2011-01-01",
-        ]),
-    })
+    return pd.DataFrame(
+        {
+            "customer_id": [1, 1, 1, 1, 2, 2, 3],
+            "invoice_no": ["I1", "I1", "I2", "I2", "I3", "I4", "I5"],
+            "stock_code": ["A", "B", "C", "D", "X", "Y", "Z"],
+            "invoice_date": pd.to_datetime(
+                [
+                    "2011-01-01",
+                    "2011-01-01",
+                    "2011-02-01",
+                    "2011-02-01",
+                    "2011-01-01",
+                    "2011-02-01",
+                    "2011-01-01",
+                ]
+            ),
+        }
+    )
 
 
 def test_split_keeps_users_with_multiple_invoices():

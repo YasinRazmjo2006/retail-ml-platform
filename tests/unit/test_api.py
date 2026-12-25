@@ -1,4 +1,5 @@
 """Tests for FastAPI endpoints."""
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -16,29 +17,29 @@ def test_health():
     r = client.get("/health")
     assert r.status_code == 200
     body = r.json()
-    assert body['status'] == 'ok'
-    assert 'version' in body
+    assert body["status"] == "ok"
+    assert "version" in body
 
 
 def test_models_endpoint():
     r = client.get("/models")
     assert r.status_code == 200
     body = r.json()
-    assert 'models' in body
-    assert isinstance(body['models'], list)
+    assert "models" in body
+    assert isinstance(body["models"], list)
 
 
-@pytest.mark.skipif(not HAS_SEGMENT, reason='segmentation artifact missing')
+@pytest.mark.skipif(not HAS_SEGMENT, reason="segmentation artifact missing")
 def test_segment_with_customer_id():
     r = client.post("/segment", json={"customer_id": 17850})
     assert r.status_code == 200
     body = r.json()
-    assert 'cluster' in body
-    assert 'business_label' in body
-    assert isinstance(body['cluster'], int)
+    assert "cluster" in body
+    assert "business_label" in body
+    assert isinstance(body["cluster"], int)
 
 
-@pytest.mark.skipif(not HAS_SEGMENT, reason='segmentation artifact missing')
+@pytest.mark.skipif(not HAS_SEGMENT, reason="segmentation artifact missing")
 def test_segment_with_rfm():
     r = client.post(
         "/segment",
@@ -46,7 +47,7 @@ def test_segment_with_rfm():
     )
     assert r.status_code == 200
     body = r.json()
-    assert 'cluster' in body
+    assert "cluster" in body
 
 
 def test_segment_missing_input():
@@ -54,13 +55,13 @@ def test_segment_missing_input():
     assert r.status_code == 400
 
 
-@pytest.mark.skipif(not HAS_SEGMENT, reason='segmentation artifact missing')
+@pytest.mark.skipif(not HAS_SEGMENT, reason="segmentation artifact missing")
 def test_segment_unknown_customer():
     r = client.post("/segment", json={"customer_id": 999999999})
     assert r.status_code == 404
 
 
-@pytest.mark.skipif(not HAS_CHURN, reason='churn artifact missing')
+@pytest.mark.skipif(not HAS_CHURN, reason="churn artifact missing")
 def test_churn_endpoint():
     payload = {
         "recency": 30,
@@ -80,18 +81,18 @@ def test_churn_endpoint():
     r = client.post("/churn", json=payload)
     assert r.status_code == 200
     body = r.json()
-    assert 0.0 <= body['probability'] <= 1.0
-    assert isinstance(body['is_churned'], bool)
+    assert 0.0 <= body["probability"] <= 1.0
+    assert isinstance(body["is_churned"], bool)
 
 
-@pytest.mark.skipif(not HAS_RECOMMENDER, reason='recommender artifact missing')
+@pytest.mark.skipif(not HAS_RECOMMENDER, reason="recommender artifact missing")
 def test_recommend_endpoint():
     r = client.get("/recommend/17850?k=5")
     assert r.status_code == 200
     body = r.json()
-    assert body['customer_id'] == 17850
-    assert isinstance(body['recommendations'], list)
-    assert len(body['recommendations']) <= 5
+    assert body["customer_id"] == 17850
+    assert isinstance(body["recommendations"], list)
+    assert len(body["recommendations"]) <= 5
 
 
 def test_recommend_unknown_customer():
@@ -99,14 +100,14 @@ def test_recommend_unknown_customer():
     assert r.status_code in (404, 503)
 
 
-@pytest.mark.skipif(not HAS_FORECAST, reason='forecast artifacts missing')
+@pytest.mark.skipif(not HAS_FORECAST, reason="forecast artifacts missing")
 def test_forecast_endpoint():
     r = client.get("/forecast/daily_revenue")
     assert r.status_code == 200
     body = r.json()
-    assert body['target'] == 'daily_revenue'
-    assert len(body['dates']) == 30
-    assert len(body['values']) == 30
+    assert body["target"] == "daily_revenue"
+    assert len(body["dates"]) == 30
+    assert len(body["values"]) == 30
 
 
 def test_forecast_invalid_target():

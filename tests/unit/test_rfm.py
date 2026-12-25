@@ -1,4 +1,5 @@
 """Tests for RFM feature builder."""
+
 import numpy as np
 import pandas as pd
 
@@ -6,15 +7,23 @@ from retail_intel.features.rfm import compute_rfm, transform_rfm
 
 
 def make_transactions() -> pd.DataFrame:
-    return pd.DataFrame({
-        "customer_id": [1, 1, 1, 2, 2, 3],
-        "invoice_no": ["A", "A", "B", "C", "D", "E"],
-        "invoice_date": pd.to_datetime([
-            "2011-01-01", "2011-01-01", "2011-02-01",
-            "2011-03-01", "2011-04-01", "2011-06-01",
-        ]),
-        "total_price": [10.0, 5.0, 20.0, 100.0, 50.0, 30.0],
-    })
+    return pd.DataFrame(
+        {
+            "customer_id": [1, 1, 1, 2, 2, 3],
+            "invoice_no": ["A", "A", "B", "C", "D", "E"],
+            "invoice_date": pd.to_datetime(
+                [
+                    "2011-01-01",
+                    "2011-01-01",
+                    "2011-02-01",
+                    "2011-03-01",
+                    "2011-04-01",
+                    "2011-06-01",
+                ]
+            ),
+            "total_price": [10.0, 5.0, 20.0, 100.0, 50.0, 30.0],
+        }
+    )
 
 
 def test_compute_rfm_columns():

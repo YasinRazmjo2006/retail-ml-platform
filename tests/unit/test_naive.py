@@ -1,14 +1,17 @@
 """Tests for NaiveForecaster."""
+
 import pandas as pd
 
 from retail_intel.models.naive import NaiveForecaster
 
 
 def make_daily(n: int = 30) -> pd.DataFrame:
-    return pd.DataFrame({
-        "date": pd.date_range("2011-01-01", periods=n, freq="D"),
-        "y": [float(i + 1) for i in range(n)],
-    })
+    return pd.DataFrame(
+        {
+            "date": pd.date_range("2011-01-01", periods=n, freq="D"),
+            "y": [float(i + 1) for i in range(n)],
+        }
+    )
 
 
 def test_naive_fit_mean():

@@ -1,4 +1,5 @@
 """Forecast evaluation metrics."""
+
 import numpy as np
 
 
@@ -18,7 +19,7 @@ def smape(y_true, y_pred) -> float:
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
     denom = np.abs(y_true) + np.abs(y_pred)
-    with np.errstate(divide='ignore', invalid='ignore'):
+    with np.errstate(divide="ignore", invalid="ignore"):
         ratio = np.where(denom == 0, 0.0, 2.0 * np.abs(y_true - y_pred) / denom)
     return float(np.mean(ratio) * 100.0)
 

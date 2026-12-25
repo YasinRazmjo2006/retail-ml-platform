@@ -1,4 +1,5 @@
 """Association-rule recommender via FP-Growth."""
+
 import pandas as pd
 from mlxtend.frequent_patterns import association_rules, fpgrowth
 from mlxtend.preprocessing import TransactionEncoder
@@ -22,11 +23,7 @@ class AssociationRulesRecommender:
         self.n_rules: int = 0
 
     def fit(self, df: pd.DataFrame) -> "AssociationRulesRecommender":
-        baskets = (
-            df.groupby("invoice_no")["stock_code"]
-            .apply(lambda s: sorted(set(s)))
-            .tolist()
-        )
+        baskets = df.groupby("invoice_no")["stock_code"].apply(lambda s: sorted(set(s))).tolist()
         baskets = [b for b in baskets if len(b) >= 2]
         if not baskets:
             self.item_to_rules = {}
@@ -54,9 +51,7 @@ class AssociationRulesRecommender:
                 num_itemsets=len(freq),
             )
         except TypeError:
-            rules = association_rules(
-                freq, metric="confidence", min_threshold=self.min_confidence
-            )
+            rules = association_rules(freq, metric="confidence", min_threshold=self.min_confidence)
         rules = rules[rules["lift"] >= self.min_lift]
         self.n_rules = len(rules)
 

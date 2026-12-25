@@ -1,4 +1,5 @@
 """Run the customer segmentation pipeline."""
+
 import json
 from pathlib import Path
 
@@ -48,9 +49,15 @@ def main() -> None:
     print("[2/6] Building RFM...")
     rfm = compute_rfm(df)
     print(f"      {len(rfm):,} customers")
-    print(f"      recency:   mean={rfm['recency'].mean():.1f}  median={rfm['recency'].median():.0f}")
-    print(f"      frequency: mean={rfm['frequency'].mean():.2f}  median={rfm['frequency'].median():.0f}")
-    print(f"      monetary:  mean={rfm['monetary'].mean():.2f}  median={rfm['monetary'].median():.0f}")
+    print(
+        f"      recency:   mean={rfm['recency'].mean():.1f}  median={rfm['recency'].median():.0f}"
+    )
+    print(
+        f"      frequency: mean={rfm['frequency'].mean():.2f}  median={rfm['frequency'].median():.0f}"
+    )
+    print(
+        f"      monetary:  mean={rfm['monetary'].mean():.2f}  median={rfm['monetary'].median():.0f}"
+    )
 
     print("[3/6] Preprocessing...")
     X_df = transform_rfm(rfm)
@@ -66,21 +73,34 @@ def main() -> None:
     print(f"      Best KMeans: k={best.n_clusters}  silhouette={best.silhouette:.3f}")
 
     comparison = [
-        {"name": r.name, "n_clusters": r.n_clusters,
-         "silhouette": round(r.silhouette, 4),
-         "davies_bouldin": round(r.davies_bouldin, 4)}
+        {
+            "name": r.name,
+            "n_clusters": r.n_clusters,
+            "silhouette": round(r.silhouette, 4),
+            "davies_bouldin": round(r.davies_bouldin, 4),
+        }
         for r in results
     ]
     if cfg.get("run_gmm"):
         gmm = fit_gmm(X_scaled, best.n_clusters, seed=seed)
-        comparison.append({"name": gmm.name, "n_clusters": gmm.n_clusters,
-                           "silhouette": round(gmm.silhouette, 4),
-                           "davies_bouldin": round(gmm.davies_bouldin, 4)})
+        comparison.append(
+            {
+                "name": gmm.name,
+                "n_clusters": gmm.n_clusters,
+                "silhouette": round(gmm.silhouette, 4),
+                "davies_bouldin": round(gmm.davies_bouldin, 4),
+            }
+        )
     if cfg.get("run_dbscan"):
         db = fit_dbscan(X_scaled, eps=cfg["dbscan_eps"], min_samples=cfg["dbscan_min_samples"])
-        comparison.append({"name": db.name, "n_clusters": db.n_clusters,
-                           "silhouette": round(db.silhouette, 4),
-                           "davies_bouldin": round(db.davies_bouldin, 4)})
+        comparison.append(
+            {
+                "name": db.name,
+                "n_clusters": db.n_clusters,
+                "silhouette": round(db.silhouette, 4),
+                "davies_bouldin": round(db.davies_bouldin, 4),
+            }
+        )
     comparison_df = pd.DataFrame(comparison)
     print()
     print(comparison_df.to_string(index=False))
@@ -107,9 +127,13 @@ def main() -> None:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
     joblib.dump(
-        {"scaler": scaler, "model": final_model,
-         "feature_names": ["recency", "frequency", "monetary"],
-         "final_k": final_k, "labels": business},
+        {
+            "scaler": scaler,
+            "model": final_model,
+            "feature_names": ["recency", "frequency", "monetary"],
+            "final_k": final_k,
+            "labels": business,
+        },
         MODELS_DIR / "segmentation.joblib",
     )
     manifest = {
@@ -152,7 +176,9 @@ def _plot_elbow(inertia, path):
 
 def _plot_silhouette(results, path):
     fig, ax = plt.subplots(figsize=(7, 4))
-    ax.plot([r.n_clusters for r in results], [r.silhouette for r in results], marker="o", color="C1")
+    ax.plot(
+        [r.n_clusters for r in results], [r.silhouette for r in results], marker="o", color="C1"
+    )
     ax.set_xlabel("k")
     ax.set_ylabel("Silhouette")
     ax.set_title("Silhouette vs k")

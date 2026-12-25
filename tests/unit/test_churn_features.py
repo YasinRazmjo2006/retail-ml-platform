@@ -1,4 +1,5 @@
 """Tests for churn feature engineering."""
+
 import pandas as pd
 
 from retail_intel.features.churn import (
@@ -8,22 +9,30 @@ from retail_intel.features.churn import (
 
 
 def make_tx() -> pd.DataFrame:
-    return pd.DataFrame({
-        "customer_id": [1, 1, 1, 2, 2, 2, 3, 4],
-        "invoice_no": ["A", "A", "B", "C", "D", "G", "E", "F"],
-        "stock_code": ["P1", "P2", "P1", "P1", "P3", "P1", "P1", "P2"],
-        "country": ["UK"] * 8,
-        "quantity": [1, 1, 2, 1, 1, 1, 1, 1],
-        "unit_price": [10.0, 5.0, 10.0, 20.0, 30.0, 100.0, 40.0, 50.0],
-        "total_price": [10.0, 5.0, 20.0, 20.0, 30.0, 100.0, 40.0, 50.0],
-        "invoice_date": pd.to_datetime([
-            "2011-01-01", "2011-01-01", "2011-02-01",
-            "2011-03-01", "2011-04-01", "2011-06-01",
-            "2011-06-01",
-            "2011-07-01",
-        ]),
-        "is_weekend": [False, False, False, False, False, False, True, False],
-    })
+    return pd.DataFrame(
+        {
+            "customer_id": [1, 1, 1, 2, 2, 2, 3, 4],
+            "invoice_no": ["A", "A", "B", "C", "D", "G", "E", "F"],
+            "stock_code": ["P1", "P2", "P1", "P1", "P3", "P1", "P1", "P2"],
+            "country": ["UK"] * 8,
+            "quantity": [1, 1, 2, 1, 1, 1, 1, 1],
+            "unit_price": [10.0, 5.0, 10.0, 20.0, 30.0, 100.0, 40.0, 50.0],
+            "total_price": [10.0, 5.0, 20.0, 20.0, 30.0, 100.0, 40.0, 50.0],
+            "invoice_date": pd.to_datetime(
+                [
+                    "2011-01-01",
+                    "2011-01-01",
+                    "2011-02-01",
+                    "2011-03-01",
+                    "2011-04-01",
+                    "2011-06-01",
+                    "2011-06-01",
+                    "2011-07-01",
+                ]
+            ),
+            "is_weekend": [False, False, False, False, False, False, True, False],
+        }
+    )
 
 
 def test_features_basic():

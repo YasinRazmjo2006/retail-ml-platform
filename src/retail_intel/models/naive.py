@@ -1,4 +1,5 @@
 """Naive forecasters (baselines)."""
+
 import pandas as pd
 
 
@@ -16,7 +17,5 @@ class NaiveForecaster:
 
     def predict(self, daily: pd.DataFrame, target: str, horizon: int) -> pd.DataFrame:
         last_date = pd.to_datetime(daily["date"]).max()
-        dates = pd.date_range(
-            last_date + pd.Timedelta(days=1), periods=horizon, freq="D"
-        )
+        dates = pd.date_range(last_date + pd.Timedelta(days=1), periods=horizon, freq="D")
         return pd.DataFrame({"date": dates, target: [self._value] * horizon})

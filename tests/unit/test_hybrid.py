@@ -1,4 +1,5 @@
 """Tests for HybridRecommender."""
+
 from retail_intel.models.hybrid import HybridRecommender
 
 

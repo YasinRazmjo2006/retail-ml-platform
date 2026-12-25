@@ -1,4 +1,5 @@
 """Popularity-based recommender (cold-start baseline)."""
+
 import pandas as pd
 
 
@@ -11,11 +12,7 @@ class PopularityRecommender:
         self.top_items: list[str] = []
 
     def fit(self, df: pd.DataFrame) -> "PopularityRecommender":
-        counts = (
-            df.groupby("stock_code")["customer_id"]
-            .nunique()
-            .sort_values(ascending=False)
-        )
+        counts = df.groupby("stock_code")["customer_id"].nunique().sort_values(ascending=False)
         self.item_scores = counts.to_dict()
         self.top_items = counts[counts >= self.min_count].index.tolist()
         return self

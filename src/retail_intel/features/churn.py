@@ -1,4 +1,5 @@
 """Churn feature engineering and label construction."""
+
 import numpy as np
 import pandas as pd
 
@@ -28,20 +29,22 @@ def compute_churn_features(
         diffs = np.diff(dates).astype("timedelta64[D]").astype(int)
         return float(np.std(diffs))
 
-    feats = pd.DataFrame({
-        "recency": (snapshot_date - g["invoice_date"].max()).dt.days.astype(int),
-        "tenure_days": (snapshot_date - g["invoice_date"].min()).dt.days.astype(int),
-        "frequency": g["invoice_no"].nunique(),
-        "monetary": g["total_price"].sum(),
-        "n_distinct_products": g["stock_code"].nunique(),
-        "n_distinct_countries": g["country"].nunique(),
-        "n_lines": g.size(),
-        "n_invoices": g["invoice_no"].nunique(),
-        "avg_items_per_invoice": g.size() / g["invoice_no"].nunique(),
-        "avg_days_between": invoice_dates.apply(_avg_gap),
-        "std_days_between": invoice_dates.apply(_std_gap),
-        "weekend_ratio": g["is_weekend"].mean(),
-    }).reset_index()
+    feats = pd.DataFrame(
+        {
+            "recency": (snapshot_date - g["invoice_date"].max()).dt.days.astype(int),
+            "tenure_days": (snapshot_date - g["invoice_date"].min()).dt.days.astype(int),
+            "frequency": g["invoice_no"].nunique(),
+            "monetary": g["total_price"].sum(),
+            "n_distinct_products": g["stock_code"].nunique(),
+            "n_distinct_countries": g["country"].nunique(),
+            "n_lines": g.size(),
+            "n_invoices": g["invoice_no"].nunique(),
+            "avg_items_per_invoice": g.size() / g["invoice_no"].nunique(),
+            "avg_days_between": invoice_dates.apply(_avg_gap),
+            "std_days_between": invoice_dates.apply(_std_gap),
+            "weekend_ratio": g["is_weekend"].mean(),
+        }
+    ).reset_index()
 
     months = obs.assign(_m=obs["invoice_date"].dt.to_period("M"))
     n_months = months.groupby("customer_id")["_m"].nunique().rename("n_active_months")
@@ -65,9 +68,7 @@ def build_churn_dataset(
         return feats
 
     horizon_end = snapshot_date + pd.Timedelta(days=horizon_days)
-    label_window = df[
-        (df["invoice_date"] > snapshot_date) & (df["invoice_date"] <= horizon_end)
-    ]
+    label_window = df[(df["invoice_date"] > snapshot_date) & (df["invoice_date"] <= horizon_end)]
     active_future = set(label_window["customer_id"].unique())
     feats["churned"] = (~feats["customer_id"].isin(active_future)).astype(int)
     return feats

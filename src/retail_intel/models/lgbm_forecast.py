@@ -1,4 +1,5 @@
 """LightGBM forecaster with recursive multi-step prediction."""
+
 import pandas as pd
 from lightgbm import LGBMRegressor
 
@@ -34,9 +35,7 @@ class LightGBMForecaster:
         self._cols: list[str] = []
 
     def fit(self, daily: pd.DataFrame, target: str) -> "LightGBMForecaster":
-        feats = build_ts_features(
-            daily, target, self.lags, self.rolling_windows
-        )
+        feats = build_ts_features(daily, target, self.lags, self.rolling_windows)
         feats = feats.dropna(subset=[target]).reset_index(drop=True)
         self._cols = feature_columns(self.lags, self.rolling_windows)
         usable = feats.dropna(subset=self._cols)
@@ -54,16 +53,12 @@ class LightGBMForecaster:
         self.model_.fit(X, y)
         return self
 
-    def predict(
-        self, daily: pd.DataFrame, target: str, horizon: int
-    ) -> pd.DataFrame:
+    def predict(self, daily: pd.DataFrame, target: str, horizon: int) -> pd.DataFrame:
         if self.model_ is None:
             raise RuntimeError("LightGBM not fitted")
         history = daily[["date", target]].copy().reset_index(drop=True)
         for _ in range(horizon):
-            feats = build_ts_features(
-                history, target, self.lags, self.rolling_windows
-            )
+            feats = build_ts_features(history, target, self.lags, self.rolling_windows)
             last = feats.iloc[[-1]]
             X = last[self._cols]
             y_hat = float(self.model_.predict(X)[0])

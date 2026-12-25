@@ -1,4 +1,5 @@
 """Tests for SARIMAForecaster (small, fast config)."""
+
 import numpy as np
 import pandas as pd
 
@@ -6,10 +7,12 @@ from retail_intel.models.sarima import SARIMAForecaster
 
 
 def make_series(n: int = 60) -> pd.DataFrame:
-    return pd.DataFrame({
-        "date": pd.date_range("2011-01-01", periods=n, freq="D"),
-        "y": 100.0 + 5.0 * np.sin(np.arange(n) / 7.0),
-    })
+    return pd.DataFrame(
+        {
+            "date": pd.date_range("2011-01-01", periods=n, freq="D"),
+            "y": 100.0 + 5.0 * np.sin(np.arange(n) / 7.0),
+        }
+    )
 
 
 def test_sarima_fit_predict_shape():

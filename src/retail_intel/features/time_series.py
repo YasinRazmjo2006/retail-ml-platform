@@ -1,4 +1,5 @@
 """Time-series aggregation, folds, and feature engineering."""
+
 import pandas as pd
 
 
@@ -16,15 +17,8 @@ def aggregate_daily(df: pd.DataFrame) -> pd.DataFrame:
         .reset_index()
         .sort_values("date")
     )
-    full_range = pd.date_range(
-        daily["date"].min(), daily["date"].max(), freq="D"
-    )
-    daily = (
-        daily.set_index("date")
-        .reindex(full_range)
-        .rename_axis("date")
-        .reset_index()
-    )
+    full_range = pd.date_range(daily["date"].min(), daily["date"].max(), freq="D")
+    daily = daily.set_index("date").reindex(full_range).rename_axis("date").reset_index()
     for col in ["daily_revenue", "daily_orders", "daily_customers"]:
         daily[col] = daily[col].fillna(0.0)
     return daily

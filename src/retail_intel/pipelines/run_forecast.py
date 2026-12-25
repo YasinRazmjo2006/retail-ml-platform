@@ -1,4 +1,5 @@
 """Run the sales & demand forecasting pipeline."""
+
 import importlib.util
 import json
 from pathlib import Path
@@ -123,9 +124,7 @@ def _evaluate_target(daily, target, folds, model_names, cfg):
 
 def _plot_folds(daily, target, fold_preds, best_name, path):
     fig, ax = plt.subplots(figsize=(11, 5))
-    ax.plot(
-        daily["date"], daily[target], color="lightgray", linewidth=1, label="actual (full)"
-    )
+    ax.plot(daily["date"], daily[target], color="lightgray", linewidth=1, label="actual (full)")
     for i, fp in enumerate(fold_preds.get(best_name, [])):
         ax.plot(
             pd.to_datetime(fp["dates"]),
@@ -133,7 +132,7 @@ def _plot_folds(daily, target, fold_preds, best_name, path):
             marker="o",
             markersize=3,
             linewidth=1.5,
-            label=f"{best_name} fold {i+1}",
+            label=f"{best_name} fold {i + 1}",
         )
         ax.scatter(
             pd.to_datetime(fp["dates"]),
@@ -202,7 +201,9 @@ def main() -> None:
 
     print("[2/7] Aggregating to daily...")
     daily = aggregate_daily(df)
-    print(f"      {len(daily):,} days | {daily['date'].min().date()} -> {daily['date'].max().date()}")
+    print(
+        f"      {len(daily):,} days | {daily['date'].min().date()} -> {daily['date'].max().date()}"
+    )
     print(
         f"      avg daily revenue={daily['daily_revenue'].mean():,.2f} | "
         f"avg daily orders={daily['daily_orders'].mean():,.1f}"
@@ -292,9 +293,7 @@ def main() -> None:
 
     for target in targets:
         if target in future_dfs:
-            future_dfs[target].to_csv(
-                REPORTS_DIR / f"forecast_future_{target}.csv", index=False
-            )
+            future_dfs[target].to_csv(REPORTS_DIR / f"forecast_future_{target}.csv", index=False)
         if target in all_preds and target in best_models:
             _plot_folds(
                 daily,

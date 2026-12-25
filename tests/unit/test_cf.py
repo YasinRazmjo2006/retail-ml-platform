@@ -1,14 +1,17 @@
 """Tests for ItemItemCF."""
+
 import pandas as pd
 
 from retail_intel.models.cf import ItemItemCF
 
 
 def make_cf_data() -> pd.DataFrame:
-    return pd.DataFrame({
-        "customer_id": [1, 1, 2, 2, 2, 3, 3, 4, 4, 5],
-        "stock_code":  ["A", "B", "A", "B", "C", "A", "B", "C", "D", "E"],
-    })
+    return pd.DataFrame(
+        {
+            "customer_id": [1, 1, 2, 2, 2, 3, 3, 4, 4, 5],
+            "stock_code": ["A", "B", "A", "B", "C", "A", "B", "C", "D", "E"],
+        }
+    )
 
 
 def test_cf_fit_builds_square_similarity():

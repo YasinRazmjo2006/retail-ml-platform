@@ -1,4 +1,5 @@
 """Churn classifier models."""
+
 from dataclasses import dataclass
 from typing import Any
 
@@ -30,8 +31,13 @@ def _fi_from_importances(feature_names, importances) -> dict:
 
 
 def fit_logistic(
-    X_train, y_train, X_test, y_test, feature_names,
-    seed: int = 42, threshold: float = 0.5,
+    X_train,
+    y_train,
+    X_test,
+    y_test,
+    feature_names,
+    seed: int = 42,
+    threshold: float = 0.5,
 ) -> ChurnResult:
     X_tr, X_te, scaler = _prep_lr(X_train, X_test)
     model = LogisticRegression(max_iter=1000, random_state=seed)
@@ -43,8 +49,13 @@ def fit_logistic(
 
 
 def fit_random_forest(
-    X_train, y_train, X_test, y_test, feature_names,
-    seed: int = 42, threshold: float = 0.5,
+    X_train,
+    y_train,
+    X_test,
+    y_test,
+    feature_names,
+    seed: int = 42,
+    threshold: float = 0.5,
 ) -> ChurnResult:
     model = RandomForestClassifier(
         n_estimators=200,
@@ -61,8 +72,13 @@ def fit_random_forest(
 
 
 def fit_lightgbm(
-    X_train, y_train, X_test, y_test, feature_names,
-    seed: int = 42, threshold: float = 0.5,
+    X_train,
+    y_train,
+    X_test,
+    y_test,
+    feature_names,
+    seed: int = 42,
+    threshold: float = 0.5,
 ) -> ChurnResult:
     model = LGBMClassifier(
         n_estimators=200,

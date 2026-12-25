@@ -1,4 +1,5 @@
 """SARIMA forecaster (statsmodels)."""
+
 import numpy as np
 import pandas as pd
 
@@ -36,7 +37,5 @@ class SARIMAForecaster:
         fc = np.where(np.isfinite(fc), fc, 0.0)
         fc = np.maximum(fc, 0.0)
         last_date = pd.to_datetime(daily["date"]).max()
-        dates = pd.date_range(
-            last_date + pd.Timedelta(days=1), periods=horizon, freq="D"
-        )
+        dates = pd.date_range(last_date + pd.Timedelta(days=1), periods=horizon, freq="D")
         return pd.DataFrame({"date": dates, target: fc})

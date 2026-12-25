@@ -1,4 +1,5 @@
 """Tests for churn models and evaluation."""
+
 import numpy as np
 from sklearn.datasets import make_classification
 
@@ -15,7 +16,10 @@ FEATURES = ["f1", "f2", "f3", "f4"]
 
 def make_data(n: int = 300, seed: int = 42):
     X, y = make_classification(
-        n_samples=n, n_features=4, n_informative=3, n_redundant=0,
+        n_samples=n,
+        n_features=4,
+        n_informative=3,
+        n_redundant=0,
         random_state=seed,
     )
     cut = int(0.7 * n)

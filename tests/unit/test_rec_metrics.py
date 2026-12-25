@@ -1,4 +1,5 @@
 """Tests for ranking metrics."""
+
 import math
 
 from retail_intel.evaluation.recommender import (
@@ -46,7 +47,7 @@ def test_ndcg_perfect():
 
 
 def test_ndcg_partial():
-    ndcg = ndcg_at_k(['X', 'A'], ['A'], 10)
+    ndcg = ndcg_at_k(["X", "A"], ["A"], 10)
     expected = 1.0 / math.log2(3)
     assert abs(ndcg - expected) < 1e-9
 

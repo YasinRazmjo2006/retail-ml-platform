@@ -1,4 +1,5 @@
 """Run the churn prediction pipeline."""
+
 import json
 from pathlib import Path
 
@@ -78,23 +79,31 @@ def main() -> None:
     results = []
     requested = set(cfg.get("models", ["logistic_regression", "random_forest", "lightgbm"]))
     if "logistic_regression" in requested:
-        results.append(fit_logistic(X_train, y_train, X_test, y_test, FEATURE_COLS, seed, threshold))
+        results.append(
+            fit_logistic(X_train, y_train, X_test, y_test, FEATURE_COLS, seed, threshold)
+        )
     if "random_forest" in requested:
-        results.append(fit_random_forest(X_train, y_train, X_test, y_test, FEATURE_COLS, seed, threshold))
+        results.append(
+            fit_random_forest(X_train, y_train, X_test, y_test, FEATURE_COLS, seed, threshold)
+        )
     if "lightgbm" in requested:
-        results.append(fit_lightgbm(X_train, y_train, X_test, y_test, FEATURE_COLS, seed, threshold))
+        results.append(
+            fit_lightgbm(X_train, y_train, X_test, y_test, FEATURE_COLS, seed, threshold)
+        )
 
     rows = []
     for r in results:
         m = r.metrics
-        rows.append({
-            "name": r.name,
-            "roc_auc": round(m["roc_auc"], 4),
-            "pr_auc": round(m["pr_auc"], 4),
-            "f1": round(m["f1"], 4),
-            "precision": round(m["precision"], 4),
-            "recall": round(m["recall"], 4),
-        })
+        rows.append(
+            {
+                "name": r.name,
+                "roc_auc": round(m["roc_auc"], 4),
+                "pr_auc": round(m["pr_auc"], 4),
+                "f1": round(m["f1"], 4),
+                "precision": round(m["precision"], 4),
+                "recall": round(m["recall"], 4),
+            }
+        )
     comparison = pd.DataFrame(rows).sort_values("roc_auc", ascending=False).reset_index(drop=True)
     print()
     print(comparison.to_string(index=False))

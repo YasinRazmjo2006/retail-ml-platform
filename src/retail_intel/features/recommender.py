@@ -1,4 +1,5 @@
 """Temporal split for recommender evaluation."""
+
 import pandas as pd
 
 
@@ -21,12 +22,11 @@ def split_leave_one_invoice_out(
     train = work[~is_test].drop(columns=["_last_invoice"]).copy()
     test = work[is_test].drop(columns=["_last_invoice"]).copy()
 
-    train_user_items = (
-        train.groupby("customer_id")["stock_code"].apply(set).to_dict()
-    )
+    train_user_items = train.groupby("customer_id")["stock_code"].apply(set).to_dict()
     test_users = set(test["customer_id"].unique())
     keep = {
-        u for u in test_users
+        u
+        for u in test_users
         if u in train_user_items and len(train_user_items[u]) >= min_train_items
     }
     test = test[test["customer_id"].isin(keep)].copy()

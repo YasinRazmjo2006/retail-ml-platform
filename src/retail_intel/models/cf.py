@@ -1,4 +1,5 @@
 """Item-item collaborative filtering (sparse cosine similarity)."""
+
 import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
@@ -25,9 +26,7 @@ class ItemItemCF:
         rows = pairs["customer_id"].map(user_to_idx).values
         cols = pairs["stock_code"].map(self.item_to_idx).values
         data = np.ones(len(pairs), dtype=np.float32)
-        matrix = csr_matrix(
-            (data, (rows, cols)), shape=(len(users), len(self.items))
-        )
+        matrix = csr_matrix((data, (rows, cols)), shape=(len(users), len(self.items)))
 
         sim = cosine_similarity(matrix.T, dense_output=False)
         sim = sim.tocsr()
@@ -39,11 +38,7 @@ class ItemItemCF:
         return self
 
     def recommend(self, user_items, k: int = 10) -> list[str]:
-        indices = [
-            self.item_to_idx[it]
-            for it in (user_items or [])
-            if it in self.item_to_idx
-        ]
+        indices = [self.item_to_idx[it] for it in (user_items or []) if it in self.item_to_idx]
         if not indices:
             return []
         sub = self.similarity[indices]
@@ -52,9 +47,7 @@ class ItemItemCF:
         for idx in indices:
             scores[idx] = 0.0
         ranked = [
-            (self.items[i], float(scores[i]))
-            for i in range(len(self.items))
-            if scores[i] > 0
+            (self.items[i], float(scores[i])) for i in range(len(self.items)) if scores[i] > 0
         ]
         ranked.sort(key=lambda x: (-x[1], x[0]))
         return [it for it, _ in ranked[:k]]

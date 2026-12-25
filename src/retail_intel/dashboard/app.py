@@ -1,4 +1,5 @@
 """Streamlit dashboard for Retail Intelligence."""
+
 import json
 from pathlib import Path
 
@@ -105,20 +106,12 @@ def overview_tab() -> None:
     st.bar_chart(monthly)
 
     st.subheader("Top 10 countries by revenue")
-    by_country = (
-        tx.groupby("country")["total_price"]
-        .sum()
-        .sort_values(ascending=False)
-        .head(10)
-    )
+    by_country = tx.groupby("country")["total_price"].sum().sort_values(ascending=False).head(10)
     st.bar_chart(by_country)
 
     st.subheader("Top 10 products by revenue")
     top_products = (
-        tx.groupby("stock_code")["total_price"]
-        .sum()
-        .sort_values(ascending=False)
-        .head(10)
+        tx.groupby("stock_code")["total_price"].sum().sort_values(ascending=False).head(10)
     )
     st.bar_chart(top_products)
 
@@ -136,11 +129,7 @@ def segments_tab() -> None:
     st.bar_chart(sizes)
 
     st.subheader("Cluster profiles (mean RFM)")
-    profile = (
-        rfm.groupby("business_label")[["recency", "frequency", "monetary"]]
-        .mean()
-        .round(2)
-    )
+    profile = rfm.groupby("business_label")[["recency", "frequency", "monetary"]].mean().round(2)
     st.dataframe(profile, width="stretch")
 
     st.subheader("RFM scatter (recency vs monetary)")
@@ -154,12 +143,14 @@ def segments_tab() -> None:
     st.pyplot(fig)
 
     st.subheader("Model info")
-    st.json({
-        "final_k": manifest.get("final_k"),
-        "silhouette": manifest.get("silhouette"),
-        "n_customers": manifest.get("n_customers"),
-        "business_labels": manifest.get("business_labels"),
-    })
+    st.json(
+        {
+            "final_k": manifest.get("final_k"),
+            "silhouette": manifest.get("silhouette"),
+            "n_customers": manifest.get("n_customers"),
+            "business_labels": manifest.get("business_labels"),
+        }
+    )
 
 
 def churn_tab() -> None:
@@ -218,9 +209,7 @@ def recommender_tab() -> None:
     tx = load_transactions()
     if tx.empty:
         return
-    sample_customers = (
-        tx["customer_id"].drop_duplicates().sort_values().head(50).tolist()
-    )
+    sample_customers = tx["customer_id"].drop_duplicates().sort_values().head(50).tolist()
     customer_id = st.selectbox("Customer", sample_customers)
     k = st.slider("Top-k", 1, 20, 10)
 
@@ -229,9 +218,7 @@ def recommender_tab() -> None:
         if bundle is None:
             st.error("Model not loaded")
             return
-        user_items = (
-            tx[tx["customer_id"] == customer_id]["stock_code"].unique().tolist()
-        )
+        user_items = tx[tx["customer_id"] == customer_id]["stock_code"].unique().tolist()
         best_name = bundle["best_name"]
         model = bundle[best_name]
         recs = model.recommend(user_items, k=k)
@@ -262,9 +249,7 @@ def forecast_tab() -> None:
 
     st.subheader("Daily revenue: history + 30-day forecast")
     daily_rev = (
-        tx.assign(date=tx["invoice_date"].dt.normalize())
-        .groupby("date")["total_price"]
-        .sum()
+        tx.assign(date=tx["invoice_date"].dt.normalize()).groupby("date")["total_price"].sum()
     )
     future_rev = load_forecast_future("daily_revenue")
     fig, ax = plt.subplots(figsize=(11, 5))
@@ -282,9 +267,7 @@ def forecast_tab() -> None:
 
     st.subheader("Daily orders: history + 30-day forecast")
     daily_orders = (
-        tx.assign(date=tx["invoice_date"].dt.normalize())
-        .groupby("date")["invoice_no"]
-        .nunique()
+        tx.assign(date=tx["invoice_date"].dt.normalize()).groupby("date")["invoice_no"].nunique()
     )
     future_orders = load_forecast_future("daily_orders")
     fig, ax = plt.subplots(figsize=(11, 5))

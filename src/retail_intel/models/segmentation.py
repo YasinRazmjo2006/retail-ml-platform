@@ -1,4 +1,5 @@
 """Customer segmentation models."""
+
 from dataclasses import dataclass
 from typing import Any
 
@@ -75,20 +76,20 @@ def assign_labels(profile: pd.DataFrame) -> dict[int, str]:
     """Assign human-readable labels based on RFM ranks."""
     n = len(profile)
     if n == 1:
-        return {int(profile.index[0]): 'Only cluster'}
-    r_rank = profile['recency_mean'].rank(ascending=True)
-    f_rank = profile['frequency_mean'].rank(ascending=False)
-    m_rank = profile['monetary_mean'].rank(ascending=False)
+        return {int(profile.index[0]): "Only cluster"}
+    r_rank = profile["recency_mean"].rank(ascending=True)
+    f_rank = profile["frequency_mean"].rank(ascending=False)
+    m_rank = profile["monetary_mean"].rank(ascending=False)
     score = r_rank + f_rank + m_rank
     ordered = score.sort_values().index.tolist()
     if n == 2:
-        names = ['Champions', 'At-risk']
+        names = ["Champions", "At-risk"]
     elif n == 3:
-        names = ['Champions', 'Average', 'At-risk']
+        names = ["Champions", "Average", "At-risk"]
     elif n == 4:
-        names = ['Champions', 'Loyal', 'Average', 'At-risk']
+        names = ["Champions", "Loyal", "Average", "At-risk"]
     elif n == 5:
-        names = ['Champions', 'Loyal', 'Average', 'Low-activity', 'At-risk']
+        names = ["Champions", "Loyal", "Average", "Low-activity", "At-risk"]
     else:
-        names = [f'Segment {i+1}' for i in range(n)]
+        names = [f"Segment {i + 1}" for i in range(n)]
     return {int(cid): names[i] for i, cid in enumerate(ordered)}

@@ -1,4 +1,5 @@
 """Prophet forecaster (optional dependency)."""
+
 import numpy as np
 import pandas as pd
 
@@ -25,6 +26,4 @@ class ProphetForecaster:
         future = self.model_.make_future_dataframe(periods=horizon)
         fc = self.model_.predict(future).tail(horizon)
         values = np.maximum(fc["yhat"].values, 0.0)
-        return pd.DataFrame(
-            {"date": pd.to_datetime(fc["ds"]).values, target: values}
-        )
+        return pd.DataFrame({"date": pd.to_datetime(fc["ds"]).values, target: values})

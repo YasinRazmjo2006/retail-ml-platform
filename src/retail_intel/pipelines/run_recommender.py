@@ -1,4 +1,5 @@
 """Run the product recommendation pipeline."""
+
 import json
 import time
 from pathlib import Path
@@ -53,18 +54,12 @@ def main() -> None:
     print(f"      train: {len(train):,} rows")
     print(f"      test : {len(test):,} rows")
 
-    test_user_items = (
-        test.groupby("customer_id")["stock_code"].apply(set).to_dict()
-    )
-    train_user_items = (
-        train.groupby("customer_id")["stock_code"].apply(set).to_dict()
-    )
+    test_user_items = test.groupby("customer_id")["stock_code"].apply(set).to_dict()
+    train_user_items = train.groupby("customer_id")["stock_code"].apply(set).to_dict()
     print(f"      eval users: {len(test_user_items):,}")
 
     print("[3/7] Fitting popularity...")
-    popularity = PopularityRecommender(
-        min_count=cfg["popularity"]["min_count"]
-    ).fit(train)
+    popularity = PopularityRecommender(min_count=cfg["popularity"]["min_count"]).fit(train)
     print(f"      top items: {len(popularity.top_items):,}")
 
     print("[4/7] Fitting item-item CF...")
@@ -107,18 +102,14 @@ def main() -> None:
     rows = []
     for name, model in models.items():
         t0 = time.time()
-        metrics = evaluate_recommender(
-            model, test_user_items, train_user_items, k=eval_k
-        )
+        metrics = evaluate_recommender(model, test_user_items, train_user_items, k=eval_k)
         metrics["name"] = name
         rows.append(metrics)
         print(f"      {name:<12} done in {time.time() - t0:.1f}s")
 
     comparison = pd.DataFrame(rows)
     cols = ["name", "recall@k", "precision@k", "map@k", "ndcg@k", "n_users"]
-    comparison = (
-        comparison[cols].sort_values("map@k", ascending=False).reset_index(drop=True)
-    )
+    comparison = comparison[cols].sort_values("map@k", ascending=False).reset_index(drop=True)
     print()
     print(comparison.to_string(index=False))
 

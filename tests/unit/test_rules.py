@@ -1,22 +1,21 @@
 """Tests for AssociationRulesRecommender."""
+
 import pandas as pd
 
 from retail_intel.models.rules import AssociationRulesRecommender
 
 
 def make_baskets() -> pd.DataFrame:
-    return pd.DataFrame({
-        "invoice_no": ["I1", "I1", "I2", "I2", "I3", "I3",
-                       "I4", "I4", "I4", "I5", "I6"],
-        "stock_code": ["A", "B", "A", "B", "A", "B",
-                       "A", "B", "C", "A", "D"],
-    })
+    return pd.DataFrame(
+        {
+            "invoice_no": ["I1", "I1", "I2", "I2", "I3", "I3", "I4", "I4", "I4", "I5", "I6"],
+            "stock_code": ["A", "B", "A", "B", "A", "B", "A", "B", "C", "A", "D"],
+        }
+    )
 
 
 def make_model() -> AssociationRulesRecommender:
-    return AssociationRulesRecommender(
-        min_support=0.5, min_confidence=0.5, min_lift=1.0, max_len=3
-    )
+    return AssociationRulesRecommender(min_support=0.5, min_confidence=0.5, min_lift=1.0, max_len=3)
 
 
 def test_rules_fit_finds_rules():
@@ -43,9 +42,11 @@ def test_rules_no_match_returns_empty():
 
 
 def test_rules_all_singleton_invoices_returns_empty():
-    df = pd.DataFrame({
-        "invoice_no": ["I1", "I2", "I3"],
-        "stock_code": ["A", "B", "C"],
-    })
+    df = pd.DataFrame(
+        {
+            "invoice_no": ["I1", "I2", "I3"],
+            "stock_code": ["A", "B", "C"],
+        }
+    )
     model = AssociationRulesRecommender().fit(df)
     assert model.item_to_rules == {}

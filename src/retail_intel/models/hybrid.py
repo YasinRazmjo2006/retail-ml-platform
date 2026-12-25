@@ -1,4 +1,5 @@
 """Hybrid recommender: CF + association rules + popularity fallback."""
+
 from retail_intel.models.cf import ItemItemCF
 from retail_intel.models.popularity import PopularityRecommender
 from retail_intel.models.rules import AssociationRulesRecommender

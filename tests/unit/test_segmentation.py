@@ -1,4 +1,5 @@
 """Tests for segmentation models and evaluation."""
+
 import numpy as np
 import pandas as pd
 
@@ -15,11 +16,13 @@ from retail_intel.models.segmentation import (
 
 def make_blobs():
     rng = np.random.default_rng(42)
-    return np.vstack([
-        rng.normal(loc=0.0, scale=0.2, size=(30, 3)),
-        rng.normal(loc=5.0, scale=0.2, size=(30, 3)),
-        rng.normal(loc=10.0, scale=0.2, size=(30, 3)),
-    ])
+    return np.vstack(
+        [
+            rng.normal(loc=0.0, scale=0.2, size=(30, 3)),
+            rng.normal(loc=5.0, scale=0.2, size=(30, 3)),
+            rng.normal(loc=10.0, scale=0.2, size=(30, 3)),
+        ]
+    )
 
 
 def test_evaluate_clustering_basic():
@@ -69,12 +72,14 @@ def test_fit_dbscan_finds_clusters():
 
 
 def test_profile_clusters():
-    rfm = pd.DataFrame({
-        "customer_id": [1, 2, 3, 4, 5, 6],
-        "recency":   [10, 20, 100, 110, 200, 210],
-        "frequency": [5, 6, 3, 2, 1, 1],
-        "monetary":  [500, 600, 200, 150, 50, 40],
-    })
+    rfm = pd.DataFrame(
+        {
+            "customer_id": [1, 2, 3, 4, 5, 6],
+            "recency": [10, 20, 100, 110, 200, 210],
+            "frequency": [5, 6, 3, 2, 1, 1],
+            "monetary": [500, 600, 200, 150, 50, 40],
+        }
+    )
     labels = np.array([0, 0, 1, 1, 2, 2])
     profile = profile_clusters(rfm, labels)
     assert list(profile.index) == [0, 1, 2]
@@ -84,13 +89,16 @@ def test_profile_clusters():
 
 
 def test_assign_labels_distinct():
-    profile = pd.DataFrame({
-        "size": [2, 2, 2, 2],
-        "recency_mean": [10, 50, 100, 200],
-        "frequency_mean": [10, 5, 3, 1],
-        "monetary_mean": [1000, 500, 200, 50],
-    }, index=[0, 1, 2, 3])
+    profile = pd.DataFrame(
+        {
+            "size": [2, 2, 2, 2],
+            "recency_mean": [10, 50, 100, 200],
+            "frequency_mean": [10, 5, 3, 1],
+            "monetary_mean": [1000, 500, 200, 50],
+        },
+        index=[0, 1, 2, 3],
+    )
     labels = assign_labels(profile)
     assert len(labels) == 4
     assert len(set(labels.values())) == 4
-    assert labels[0] == 'Champions'
+    assert labels[0] == "Champions"

@@ -1,4 +1,5 @@
 """FastAPI application for Retail Intelligence."""
+import contextlib
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -104,10 +105,8 @@ def list_models() -> ModelsResponse:
             available.append(name)
             info = {'status': 'loaded'}
             if manifest.exists():
-                try:
+                with contextlib.suppress(Exception):
                     info = json.loads(manifest.read_text(encoding='utf-8'))
-                except Exception:
-                    pass
             details[name] = info
     return ModelsResponse(models=available, details=details)
 

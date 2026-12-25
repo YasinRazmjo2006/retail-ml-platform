@@ -5,6 +5,7 @@ from pathlib import Path
 
 import joblib
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -146,9 +147,9 @@ def main() -> None:
         "seed": seed,
         "top_k": top_k,
         "eval_k": eval_k,
-        "n_train_rows": int(len(train)),
-        "n_test_rows": int(len(test)),
-        "n_eval_users": int(len(test_user_items)),
+        "n_train_rows": len(train),
+        "n_test_rows": len(test),
+        "n_eval_users": len(test_user_items),
         "best_model": best_name,
         "comparison": comparison.to_dict(orient="records"),
         "config": cfg,

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import joblib
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -57,9 +58,11 @@ def _make_model(name: str, cfg: dict):
 
 def _available_models(cfg: dict) -> list[str]:
     models = ["naive", "sarima", "lightgbm"]
-    if cfg.get("prophet", {}).get("enabled", False):
-        if importlib.util.find_spec("prophet") is not None:
-            models.append("prophet")
+    if (
+        cfg.get("prophet", {}).get("enabled", False)
+        and importlib.util.find_spec("prophet") is not None
+    ):
+        models.append("prophet")
     return models
 
 
@@ -154,7 +157,7 @@ def _plot_comparison(comparisons: dict, path):
     fig, axes = plt.subplots(1, len(comparisons), figsize=(11, 4), sharey=False)
     if len(comparisons) == 1:
         axes = [axes]
-    for ax, (target, comp) in zip(axes, comparisons.items()):
+    for ax, (target, comp) in zip(axes, comparisons.items(), strict=False):
         ax.bar(comp["model"], comp["mae"], color="C0")
         ax.set_title(f"{target} (MAE, lower is better)")
         ax.set_ylabel("MAE")
@@ -270,7 +273,7 @@ def main() -> None:
         "models_evaluated": model_names,
         "best_models": best_models,
         "comparisons": {t: comparisons[t].to_dict(orient="records") for t in targets},
-        "n_days": int(len(daily)),
+        "n_days": len(daily),
         "date_range": {
             "start": str(daily["date"].min().date()),
             "end": str(daily["date"].max().date()),

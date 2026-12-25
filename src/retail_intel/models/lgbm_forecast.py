@@ -1,5 +1,4 @@
 """LightGBM forecaster with recursive multi-step prediction."""
-import numpy as np
 import pandas as pd
 from lightgbm import LGBMRegressor
 

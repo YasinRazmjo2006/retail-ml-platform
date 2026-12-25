@@ -1,5 +1,4 @@
 """Tests for churn feature engineering."""
-import numpy as np
 import pandas as pd
 
 from retail_intel.features.churn import (

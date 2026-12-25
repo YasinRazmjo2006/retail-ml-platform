@@ -4,6 +4,7 @@ from pathlib import Path
 
 import joblib
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -120,8 +121,8 @@ def main() -> None:
         "horizon_days": horizon,
         "threshold": threshold,
         "snapshots": {"train": str(train_snap.date()), "test": str(test_snap.date())},
-        "n_train": int(len(train)),
-        "n_test": int(len(test)),
+        "n_train": len(train),
+        "n_test": len(test),
         "train_churn_rate": float(train["churned"].mean()),
         "test_churn_rate": float(test["churned"].mean()),
         "best_model": best.name,

@@ -20,7 +20,7 @@ def make_df() -> pd.DataFrame:
 
 
 def test_split_keeps_users_with_multiple_invoices():
-    train, test = split_leave_one_invoice_out(make_df())
+    _train, test = split_leave_one_invoice_out(make_df())
     assert set(test["customer_id"].unique()) == {1, 2}
 
 
@@ -39,6 +39,6 @@ def test_split_drops_single_invoice_users():
 
 
 def test_split_min_train_items_filter():
-    train, test = split_leave_one_invoice_out(make_df(), min_train_items=2)
+    _train, test = split_leave_one_invoice_out(make_df(), min_train_items=2)
     # customer 2 has only X in train (1 item), filtered out
     assert set(test["customer_id"].unique()) == {1}

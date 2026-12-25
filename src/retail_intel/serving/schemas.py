@@ -1,5 +1,4 @@
 """Pydantic request/response schemas."""
-from typing import Optional
 
 from pydantic import BaseModel
 
@@ -15,14 +14,14 @@ class ModelsResponse(BaseModel):
 
 
 class SegmentRequest(BaseModel):
-    customer_id: Optional[int] = None
-    recency: Optional[float] = None
-    frequency: Optional[float] = None
-    monetary: Optional[float] = None
+    customer_id: int | None = None
+    recency: float | None = None
+    frequency: float | None = None
+    monetary: float | None = None
 
 
 class SegmentResponse(BaseModel):
-    customer_id: Optional[int]
+    customer_id: int | None
     cluster: int
     business_label: str
 

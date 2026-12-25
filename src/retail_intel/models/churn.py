@@ -1,6 +1,6 @@
 """Churn classifier models."""
 from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Any
 
 import numpy as np
 from lightgbm import LGBMClassifier
@@ -15,7 +15,7 @@ from retail_intel.evaluation.churn import evaluate_classifier
 class ChurnResult:
     name: str
     model: Any
-    scaler: Optional[StandardScaler]
+    scaler: StandardScaler | None
     metrics: dict
     feature_importance: dict
 
@@ -26,7 +26,7 @@ def _prep_lr(X_train: np.ndarray, X_test: np.ndarray):
 
 
 def _fi_from_importances(feature_names, importances) -> dict:
-    return {str(n): float(v) for n, v in zip(feature_names, importances)}
+    return {str(n): float(v) for n, v in zip(feature_names, importances, strict=False)}
 
 
 def fit_logistic(

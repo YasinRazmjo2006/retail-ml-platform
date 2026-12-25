@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from retail_intel.evaluation.clustering import evaluate_clustering, elbow_inertia
+from retail_intel.evaluation.clustering import elbow_inertia, evaluate_clustering
 from retail_intel.models.segmentation import (
     ClusteringResult,
     assign_labels,

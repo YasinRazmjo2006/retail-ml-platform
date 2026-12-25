@@ -1,5 +1,6 @@
 """Load the raw Online Retail dataset and standardize its schema."""
 from pathlib import Path
+
 import pandas as pd
 
 RAW_FILE = Path('data/raw/Online Retail.xlsx')

@@ -4,6 +4,7 @@ from pathlib import Path
 
 import joblib
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -117,7 +118,7 @@ def main() -> None:
         "final_k": final_k,
         "best_k_by_silhouette": int(best.n_clusters),
         "silhouette": float(best.silhouette),
-        "n_customers": int(len(rfm)),
+        "n_customers": len(rfm),
         "business_labels": {str(k): v for k, v in business.items()},
         "config": cfg,
     }

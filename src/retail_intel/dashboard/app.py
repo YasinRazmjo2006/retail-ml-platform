@@ -4,7 +4,10 @@ from pathlib import Path
 
 import joblib
 import matplotlib
+
 matplotlib.use("Agg")
+import contextlib
+
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
@@ -16,15 +19,13 @@ REPORTS_DIR = ROOT / "artifacts" / "reports"
 
 
 def _setup_page() -> None:
-    try:
+    with contextlib.suppress(Exception):
         st.set_page_config(
             page_title="Retail Intelligence",
             page_icon="🛍️",
             layout="wide",
             initial_sidebar_state="collapsed",
         )
-    except Exception:
-        pass
 
 
 @st.cache_data(show_spinner=False)

@@ -1,5 +1,4 @@
 """Time-series aggregation, folds, and feature engineering."""
-import numpy as np
 import pandas as pd
 
 
@@ -81,7 +80,7 @@ def build_ts_features(
 
 
 def feature_columns(lags: list[int], rolling_windows: list[int]) -> list[str]:
-    cols = [f"lag_{l}" for l in lags]
+    cols = [f"lag_{lag}" for lag in lags]
     cols += [f"roll_mean_{w}" for w in rolling_windows]
     cols += [f"roll_std_{w}" for w in rolling_windows]
     cols += ["day_of_week", "day_of_month", "month", "is_weekend", "trend"]
